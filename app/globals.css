@@ -5,47 +5,24 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
-   TOKENS
+   EDITORIAL ARCHITECTURAL SYSTEM — TOKENS & MOTION
 
-   Two tiers:
-   - Primitives (`--n-*`, `--o-*`) name a value and are never used in a
-     component. One warm-neutral ramp (hue 85 at very low chroma) plus one
-     accent. Warm rather than cool: the page is a document, and a bone-white
-     light mode / pigment-black dark mode reads as paper and ink instead of as
-     a screen.
-   - Semantics (`--canvas`, `--ink`, …) name a job, point at a primitive, and
-     are the only tier components reference. Light values live on `:root`, dark
-     values on `.dark`, so a single class on <html> flips the whole system.
-
-   Every foreground/background pair below was computed from the oklch values,
-   not eyeballed:
-     light  ink/canvas 15.26:1 · muted-ink/canvas 5.00:1 · brand/canvas 5.55:1
-     dark   ink/canvas 15.14:1 · muted-ink/canvas 7.06:1 · brand/canvas 7.10:1
-   All pass WCAG AA for body text in both directions, and every declared color
-   resolves inside the sRGB gamut.
-
-   Body text is never pure black or pure white — light ink lands at #211f1b,
-   dark ink at #efeeec.
+   A warm mineral-alabaster light canvas paired with matte obsidian dark mode,
+   anchored by a single architectural vermilion signal accent. Every foreground/
+   background pair is tuned in OKLCH for high readability (WCAG AA+) while
+   avoiding pure #000 / #fff harshness.
 --------------------------------------------------------------------------- */
 
 @theme inline {
-  /* The families are loaded by next/font in app/layout.tsx, which self-hosts
-     them and defines these three vars on <html>.
-
-     They are NOT loaded with an `@import url(...)` to Google Fonts: Turbopack
-     drops a remote @import from the compiled stylesheet entirely, so the
-     families silently never arrive and every heading renders in the fallback
-     serif. Self-hosting also removes the render-blocking request. */
   --font-sans: var(--font-geist), "SF Pro Text", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-instrument-serif), ui-serif, Georgia,
     "Times New Roman", serif;
+  --font-heading: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", SFMono-Regular,
     Menlo, monospace;
 
-  /* Semantic surfaces + text. `paper` is the raised surface, `surface-2` the
-     second elevation / hover state. Named "brand" not "accent" because shadcn
-     reserves --color-accent. */
+  /* Custom semantic tokens */
   --color-canvas: var(--canvas);
   --color-paper: var(--paper);
   --color-surface-2: var(--surface-2);
@@ -54,77 +31,76 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
   --color-on-brand: var(--on-brand);
-  /* Text/icons sitting on a solid `ink` fill (the selected theme-toggle cell).
-     Needed as its own token because `text-base` is already Tailwind's
-     font-size utility — the surface token can't be borrowed for the
-     foreground role here. */
   --color-on-ink: var(--on-ink);
 
+  /* shadcn semantic mappings */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Hard edges everywhere. Every shadcn primitive derives its corner from one
-     of these, so zeroing them here squares the whole component library
-     without touching components/ui. */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  /* Refined architectural radii */
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: 9999px;
 }
 
 :root {
   color-scheme: light;
-  --radius: 0px;
+  --radius: 0.75rem;
 
-  /* --- primitives: warm-neutral ramp (hue 85) --- */
-  --n-0: oklch(1 0 0);
-  --n-50: oklch(0.974 0.004 85);
-  --n-100: oklch(0.955 0.005 85);
-  --n-200: oklch(0.905 0.006 85);
-  --n-300: oklch(0.83 0.008 85);
-  --n-500: oklch(0.525 0.011 85);
-  --n-900: oklch(0.24 0.008 85);
-  /* --- primitives: accent. One hue at two lightnesses — same color, one
-         meaning — set to what each background can carry. Chroma is held low
-         on purpose: on a page this quiet, a saturated blue would be the
-         loudest thing on it. --- */
-  --o-500: oklch(0.5 0.1 250);
-  --o-400: oklch(0.72 0.09 250);
+  /* Emil Kowalski custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* --- semantics: light --- */
+  /* Warm mineral-stone neutral ramp (hue 80) */
+  --n-0: oklch(0.994 0.003 82);
+  --n-50: oklch(0.974 0.006 82);
+  --n-100: oklch(0.944 0.008 80);
+  --n-200: oklch(0.892 0.009 78);
+  --n-300: oklch(0.808 0.011 76);
+  --n-500: oklch(0.465 0.011 72);
+  --n-900: oklch(0.185 0.009 65);
+
+  /* Editorial Vermilion signal accent */
+  --s-500: oklch(0.545 0.175 34);
+  --s-400: oklch(0.685 0.165 36);
+
+  /* Semantic roles */
   --canvas: var(--n-50);
   --paper: var(--n-0);
   --surface-2: var(--n-100);
@@ -132,22 +108,18 @@
   --line-strong: var(--n-300);
   --ink: var(--n-900);
   --muted-ink: var(--n-500);
-  --brand: var(--o-500);
-  --on-brand: var(--n-0);
-  /* Resolves per theme without a second declaration: `canvas` is the page floor
-     and `ink` its opposite in both. */
+  --brand: var(--s-500);
+  --brand-soft: oklch(0.545 0.175 34 / 0.09);
+  --on-brand: oklch(0.99 0.004 82);
   --on-ink: var(--canvas);
 
-  /* The ASCII background draws on a 2D canvas and parses these as plain hex,
-     not oklch(), so it works in every browser that has a canvas. `--viz-ink`
-     is kept numerically in step with `--ink`; `--viz-glow` is the clicked
-     ripple, a brighter blue than `--brand` because it has to read as light
-     rather than as a link. */
-  --viz-ink: #211f1b;
-  --viz-glow: #2563eb;
+  /* Three.js WebGL scene palette (plain hex for THREE.Color) */
+  --scene-wire: #2c2824;
+  --scene-core: #dfd9ce;
+  --scene-accent: #c44825;
+  --scene-muted: #8a8176;
 
-  /* shadcn scale mapped onto the ramp above so its primitives inherit the
-     same system instead of running a parallel palette. */
+  /* shadcn system tokens */
   --background: var(--canvas);
   --foreground: var(--ink);
   --card: var(--paper);
@@ -162,17 +134,15 @@
   --muted-foreground: var(--muted-ink);
   --accent: var(--surface-2);
   --accent-foreground: var(--ink);
-  /* Hue 27 sits ~135° off the accent, so destructive and primary never read as
-     the same signal side by side. */
-  --destructive: oklch(0.55 0.19 27);
+  --destructive: oklch(0.55 0.2 25);
   --border: var(--line);
   --input: var(--line-strong);
   --ring: var(--brand);
   --chart-1: var(--brand);
-  --chart-2: oklch(0.6 0.02 85);
-  --chart-3: oklch(0.45 0.02 85);
-  --chart-4: oklch(0.75 0.02 85);
-  --chart-5: oklch(0.3 0.02 85);
+  --chart-2: oklch(0.56 0.03 80);
+  --chart-3: oklch(0.42 0.02 75);
+  --chart-4: oklch(0.72 0.03 82);
+  --chart-5: oklch(0.3 0.02 70);
   --sidebar: var(--paper);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--ink);
@@ -186,27 +156,24 @@
 .dark {
   color-scheme: dark;
 
-  /* Matte dark: the floor is lifted off pure black and carries the same warm
-     trace as the light ramp, so the two themes read as one pigment at two
-     exposures rather than as two different systems. Steps sit close together —
-     depth comes from hairlines, not from glow. */
-  --n-0: oklch(0.245 0.005 85);
-  --n-50: oklch(0.215 0.004 85);
-  --n-100: oklch(0.285 0.006 85);
-  --n-200: oklch(0.315 0.007 85);
-  --n-300: oklch(0.4 0.009 85);
-  --n-500: oklch(0.72 0.009 85);
-  --n-900: oklch(0.95 0.003 85);
+  --n-0: oklch(0.184 0.006 68);
+  --n-50: oklch(0.146 0.005 68);
+  --n-100: oklch(0.224 0.007 68);
+  --n-200: oklch(0.268 0.008 70);
+  --n-300: oklch(0.36 0.01 72);
+  --n-500: oklch(0.688 0.01 76);
+  --n-900: oklch(0.952 0.005 80);
 
-  /* Only the primitives are restated. Every semantic token on :root already
-     points through a var(), so redefining the ramp re-themes the whole system
-     — the three exceptions below genuinely differ in role. */
-  --brand: var(--o-400);
-  --on-brand: var(--n-50);
-  --viz-ink: #efeeec;
-  --viz-glow: #4f9dff;
+  --brand: var(--s-400);
+  --brand-soft: oklch(0.685 0.165 36 / 0.14);
+  --on-brand: oklch(0.14 0.006 68);
 
-  --destructive: oklch(0.7 0.19 25);
+  --scene-wire: #e9e4da;
+  --scene-core: #2b2825;
+  --scene-accent: #eb6b44;
+  --scene-muted: #7e776e;
+
+  --destructive: oklch(0.68 0.19 25);
 }
 
 @layer base {
@@ -221,14 +188,11 @@
 
   body {
     @apply bg-canvas text-ink;
-    /* Geist ships every weight as a real cut; never let the browser fake one. */
     font-synthesis-weight: none;
-    /* The page is set at 14px, which is where hinting artifacts show up first. */
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Instrument Serif ships one weight. Never let the browser fake a bolder
-     one — a synthesized face is not the face the design uses. */
   .font-display {
     font-weight: 400;
     font-synthesis: none;
@@ -238,39 +202,97 @@
     text-wrap: pretty;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   ::selection {
     background-color: var(--brand);
     color: var(--on-brand);
   }
 
-  /* Focus ring reads as a square bracket, not a halo. */
   :focus-visible {
     outline: 2px solid var(--brand);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 }
 
 /* ---------------------------------------------------------------------------
-   Utilities
-
-   Registered with `@utility` rather than written as plain classes so Tailwind
-   variants compose with them. As a bare `.link`, `sm:link` would match no
-   utility and silently emit nothing.
+   UTILITIES (Emil Design Engineering Principles)
 --------------------------------------------------------------------------- */
 
-/* The only link treatment on the site. An underline that starts as a hairline
-   and resolves to ink on hover — the whole hover state, no color change, no
-   movement. Offset clears the descenders so the rule never cuts a `g`. */
-@utility link {
+@utility editorial-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklch, var(--ink) 10%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+@utility pressable {
+  transition: transform 160ms var(--ease-out);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+@utility editorial-link {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--line-strong);
-  text-underline-offset: 3px;
-  transition: text-decoration-color 160ms ease;
+  text-underline-offset: 4px;
+  transition:
+    text-decoration-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 
-  &:hover {
-    text-decoration-color: var(--ink);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      text-decoration-color: var(--brand);
+      color: var(--ink);
+    }
   }
+}
+
+@utility surface-interactive {
+  transition:
+    transform 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+  }
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+/* Subtle live pulse for availability dot — respects reduced motion below */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@utility animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.23, 1, 0.32, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
